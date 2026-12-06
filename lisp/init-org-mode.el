@@ -2,6 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 
+(require 'init-org-link)
 (require 'sub-org-mode-keybindings)
 
 (use-package org
