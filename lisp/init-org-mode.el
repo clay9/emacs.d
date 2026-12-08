@@ -51,6 +51,7 @@
           ("sc" . "C++")
           ("se" . "emacs-lisp")
           ("ss" . "shell")
+          ("st" . "tsx")
           ("sm" . "mermaid :file result.png")
           ;; Hugo shortcodes
           ("hq" . "qr")
@@ -61,7 +62,6 @@
           ("bc" . "columns")
           ("bd" . "details")
           ("bh" . "hint")
-          ("bm" . "mermaid")
           ("bs" . "steps")
           ("bt" . "tabs")))
 
