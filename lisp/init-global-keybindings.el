@@ -10,7 +10,7 @@
 (dolist (key '("M-<backspace>" "M-DEL"
                "s-p" "s-n" "s-x" "s-k"
                "C-j" "C-t" "C-z" "C-q"
-               "C-x C-x" "C-x C-e"))
+               "C-x C-x" "C-x C-e" "C-x C-h"))
   (global-unset-key (kbd key)))
 
 ;; =====================
@@ -33,6 +33,8 @@
 (global-set-key (kbd "M-k") 'kill-current-buffer)
 
 (global-set-key (kbd "C-h s") 'scratch-buffer)
+(global-set-key (kbd "C-x h") 'mark-whole-buffer)
+(global-set-key (kbd "C-x C-h") 'mark-whole-buffer)
 
 ;; =====================
 ;;; File Shortcuts
