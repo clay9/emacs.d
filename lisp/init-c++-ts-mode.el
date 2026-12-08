@@ -58,13 +58,6 @@
 
 (add-to-list 'auto-mode-alist '("\\.h\\'" . c++-ts-mode))
 
-;; ------------------------------------------------------------
-;;; Tree-sitter 安装与配置
-;; ------------------------------------------------------------
-(require 'fun-treesit)
-
-;; (treesit/load 'c   "https://github.com/tree-sitter/tree-sitter-c")
-(treesit/load 'cpp "https://github.com/tree-sitter/tree-sitter-cpp")
 
 (provide 'init-c++-ts-mode)
 ;;; init-c++-ts-mode.el ends here

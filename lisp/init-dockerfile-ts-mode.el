@@ -9,12 +9,6 @@
              '("\\(?:Dockerfile\\(?:\\..*\\)?\\|\\.[Dd]ockerfile\\)\\'"
                . dockerfile-ts-mode))
 
-;; ------------------------------------------------------------
-;;; Tree-sitter 安装与配置
-;; ------------------------------------------------------------
-(require 'fun-treesit)
-
-(treesit/load 'dockerfile "https://github.com/camdencheek/tree-sitter-dockerfile")
 
 (provide 'init-dockerfile-ts-mode)
 ;;; init-dockerfile-ts-mode.el ends here
