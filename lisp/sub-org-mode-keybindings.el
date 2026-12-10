@@ -94,7 +94,6 @@
            (key (format "%s" (car (split-string type)))) ;; get really val
            (before_begin (pcase key
                            ("bd" "#+attr_shortcode: :title ")
-                           ("bh" "#+attr_shortcode: info|success|warning|danger")
                            ("y1" "#+attr_shortcode: # ") ;; #在此处为markdown中的标题字体
                            (_ nil)))
            (followed_begin (let* ((shortcode (substring type (+ 1 (length key))))
@@ -102,11 +101,13 @@
                              (if is-src
                                  (concat "src " shortcode)
                                (pcase key
+                                 ("hh" "quote")
                                  ("hv" "export hugo")
                                  ("hy" "export hugo")
                                  ("bb" "export hugo")
                                  (_ shortcode)))))
            (after_begin (pcase key
+                          ("hh" "[!NOTE|TIP|IMPORTANT|WARNING|CAUTION]")
                           ("hv" "{{< vimeo >}}")
                           ("hy" "{{< youtube >}}")
                           ("bb" "{{< badge style=\"info|success|warning|danger\" title=\"\" value=\"\" >}}")

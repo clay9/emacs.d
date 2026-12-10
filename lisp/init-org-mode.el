@@ -54,6 +54,7 @@
           ("st" . "tsx")
           ("sm" . "mermaid :file result.png")
           ;; Hugo shortcodes
+          ("hh" . "hint")
           ("hq" . "qr")
           ("hv" . "vimeo")
           ("hy" . "youtube")
@@ -61,7 +62,6 @@
           ("bb" . "badge")
           ("bc" . "columns")
           ("bd" . "details")
-          ("bh" . "hint")
           ("bs" . "steps")
           ("bt" . "tabs")))
 
