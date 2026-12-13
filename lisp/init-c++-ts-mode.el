@@ -57,6 +57,7 @@
   (add-to-list 'major-mode-remap-alist pair))
 
 (add-to-list 'auto-mode-alist '("\\.h\\'" . c++-ts-mode))
+(add-to-list 'auto-mode-alist '("\\.cppm\\'" . c++-ts-mode))
 
 
 (provide 'init-c++-ts-mode)
