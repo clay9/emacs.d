@@ -93,7 +93,7 @@
   (let* ((file-name (file-name-nondirectory file))
          (base-name (file-name-sans-extension file-name))
          (parent-dir (file-name-directory file))
-         (org-dir (expand-file-name "org" root-dir))
+         (org-dir root-dir)
          (relative-dir (directory-file-name (file-relative-name parent-dir org-dir)))
          (is-index (string= base-name "_index"))
          (bundle (if is-index relative-dir (concat relative-dir "/" base-name)))
@@ -138,7 +138,7 @@ The first headline is left untouched; lines are inserted before the 2nd,
   (with-current-buffer (find-file-noselect file)
     (let* ((org-export-use-babel nil)
            (is-root-index (string= (expand-file-name file)
-                                   (expand-file-name "org/_index.org" root-dir)))
+                                   (expand-file-name "_index.org" root-dir)))
            (header (if is-root-index
                        (my/hugo-generate-root-index-header file root-dir)
                      (my/hugo-generate-header file root-dir))))
@@ -154,7 +154,7 @@ The first headline is left untouched; lines are inserted before the 2nd,
   (interactive "DProject root directory: ")
   (setq org-hugo-base-dir root-dir)
   (dolist (file (directory-files-recursively
-                 (expand-file-name "org" root-dir)
+                 root-dir
                  "\\.org\\'"))
     (message "\n\n=====Exporting: %s==========" file)
     (my/hugo-export-file file root-dir)))

@@ -23,7 +23,7 @@
     ("clay9/qykernel"            "~/qy/qykernel"                  )
 
     ;; qygame
-    ("qygame/blog"               "~/qy/blog"                     t)
+    ("qygame/docs"               "~/qy/docs"                     t)
     ("qygame/qycompiler-builder" "~/qy/ops/qycompiler-builder"    )
     ("qygame/docker_compose"     "~/qy/ops/docker_compose"        )
     ("qygame/server"             "~/qy/server"                    )
