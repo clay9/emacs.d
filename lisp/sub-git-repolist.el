@@ -20,12 +20,12 @@
     ("clay9/emacs.d"             "~/.emacs.d"                     )
     ("clay9/blog"                "~/my/blog"                     t)
     ("clay9/gtd"                 "~/my/gtd"                      t)
+    ("clay9/qykernel"            "~/qy/qykernel"                  )
 
     ;; qygame
     ("qygame/blog"               "~/qy/blog"                     t)
     ("qygame/qycompiler-builder" "~/qy/ops/qycompiler-builder"    )
     ("qygame/docker_compose"     "~/qy/ops/docker_compose"        )
-    ("qygame/qykernel"           "~/qy/qykernel"                  )
     ("qygame/server"             "~/qy/server"                    )
     ("qygame/client"             "~/qy/client"                    )
     ("qygame/database"           "~/qy/database"                  )))
