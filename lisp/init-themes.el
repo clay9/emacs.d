@@ -20,8 +20,8 @@
                       :background (face-attribute 'default :background)))
 
 (with-eval-after-load 'magit-diff
-  (set-face-attribute 'magit-diff-removed-highlight nil :background nil)
-  (set-face-attribute 'magit-diff-added-highlight nil :background nil)
+  (set-face-attribute 'magit-diff-removed-highlight nil :background 'unspecified)
+  (set-face-attribute 'magit-diff-added-highlight nil :background 'unspecified)
   (set-face-attribute 'magit-diff-hunk-heading-highlight nil
                       :extend t
                       :foreground (face-attribute 'default :foreground)
@@ -32,7 +32,7 @@
                       :background (face-attribute 'default :background)))
 
 (with-eval-after-load 'diff-mode
-  (set-face-attribute 'diff-refine-removed nil :foreground "#ff5555" :background nil))
+  (set-face-attribute 'diff-refine-removed nil :foreground "#ff5555" :background 'unspecified))
 
 
 ;;;; org mode
