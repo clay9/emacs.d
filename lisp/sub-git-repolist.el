@@ -18,9 +18,11 @@
 
     ;; my
     ("clay9/emacs.d"             "~/.emacs.d"                     )
-    ("clay9/blog"                "~/my/blog"                     t)
     ("clay9/gtd"                 "~/my/gtd"                      t)
     ("clay9/qykernel"            "~/qy/qykernel"                  )
+
+    ;; qydocs
+    ("qydocs/qydocs.github.io"   "~/my/blog"                     t)
 
     ;; qygame
     ("qygame/docs"               "~/qy/docs"                     t)
