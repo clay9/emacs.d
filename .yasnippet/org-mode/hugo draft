@@ -3,6 +3,6 @@
 # key: id
 # --
 #+title: $1
-#+hugo_draft: true
+#+hugo_bookhidden: true
 
 $2

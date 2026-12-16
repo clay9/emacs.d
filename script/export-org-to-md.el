@@ -27,13 +27,12 @@
 
 (defconst my/hugo-formatter
   (concat
-   "#+hugo_section: %s\n"
+   "#+hugo_section: /\n"
    "#+hugo_bundle: %s\n"
    "#+export_file_name: %s\n"
    "#+hugo_weight: %s\n"
-   "#+hugo_draft: %s\n"
    ;; 是否展开目录, true=展开, false=不展开
-   "#+hugo_custom_front_matter: :bookCollapseSection %s\n"
+   "#+hugo_custom_front_matter: :bookCollapseSection %s :bookHidden %s\n"
    "#+hugo_paired_shortcodes: qr %%columns %%details mermaid %%steps tabs tab\n")
   "Hugo Org header format for root index file.")
 
@@ -71,17 +70,16 @@
         "true"
       "false")))
 
-(defun my/get-hugo-draft (file)
+(defun my/get-hugo-bookhidden (file)
   (with-temp-buffer
     (insert-file-contents file)
-    (if (re-search-forward "^#\\+hugo_draft:[ \t]*true[ \t]*$" nil t)
+    (if (re-search-forward "^#\\+hugo_bookhidden:[ \t]*true[ \t]*$" nil t)
         "true"
       "false")))
 
 (defun my/hugo-generate-root-index-header (file root-dir)
   "Generate Hugo Org header for FILE relative to ROOT-DIR."
   (format my/hugo-formatter
-          "/"
           "."
           "_index"
           "1"
@@ -105,12 +103,11 @@
             (when (re-search-forward "^#\\+hugo_icon:[ \t]*\\(.+\\)[ \t]*$" nil t)
               (string-trim (match-string-no-properties 1)))))
          (hugo-formatter (format my/hugo-formatter
-                                 "docs"
                                  bundle
                                  export-name
                                  weight
-                                 (my/get-hugo-draft file)
-                                 (my/get-hugo-bookCollapseSection file hugo-icon))))
+                                 (my/get-hugo-bookCollapseSection file hugo-icon)
+                                 (my/get-hugo-bookhidden file))))
     (if hugo-icon
         (format "%s%s"
                 hugo-formatter
