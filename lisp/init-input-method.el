@@ -8,7 +8,7 @@
 (require 'sub-input-method) ;; Auto download librime
 
 (use-package rime
-  :if (file-directory-p my/librime-dir) ;; 仅在 librime 存在时加载
+  :if (file-directory-p my/librime-dir)
   :ensure t
   :bind (:map rime-mode-map
               ("C-`" . rime-inline-ascii))
@@ -29,8 +29,6 @@
   ;; display
   (rime-show-candidate 'posframe)
   (rime-title "👻")
-  ;;(rime-title "")
-  ;; (rime-show-preedit 'inline)
 
   :config
   (defun my/rime-predicate-minibuffer-p ()

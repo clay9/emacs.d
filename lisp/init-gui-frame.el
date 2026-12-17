@@ -10,13 +10,13 @@
   (set-scroll-bar-mode nil))
 
 ;; Default frame settings
-(let ((no-border '(internal-border-width . 0)))
-  (add-to-list 'default-frame-alist no-border)
-  (add-to-list 'initial-frame-alist no-border))
+;; (let ((no-border '(internal-border-width . 0)))
+;;   (add-to-list 'default-frame-alist no-border)
+;;   (add-to-list 'initial-frame-alist no-border))
 
 ;; Set default behavior for window and frame resizing.
-(setq window-resize-pixelwise t
-      frame-resize-pixelwise t)
+;; (setq window-resize-pixelwise t
+;;       frame-resize-pixelwise t)
 
 ;; Global editing preferences
 (setq-default

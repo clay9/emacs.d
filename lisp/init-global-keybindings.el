@@ -9,12 +9,12 @@
 ;; =====================
 (dolist (key '("M-<backspace>" "M-DEL"
                "s-p" "s-n" "s-x" "s-k"
-               "C-j" "C-t" "C-z" "C-q"
-               "C-x C-x" "C-x C-e" "C-x C-h"))
+               "C-j" "C-z"
+               "C-x C-x" "C-x C-h"))
   (global-unset-key (kbd key)))
 
 ;; =====================
-;;; Window Shortcuts
+;;; Window
 ;; =====================
 (global-set-key (kbd "C-x o") 'win/switch-window)
 (global-set-key (kbd "C-x 1") 'win/toggle-delete-other-windows)
@@ -23,7 +23,7 @@
 (global-set-key (kbd "C-x t") 'win/toggle-current-window-dedication)
 
 ;; =====================
-;;; Buffer Shortcuts
+;;; Buffer
 ;; =====================
 (global-set-key (kbd "C-x b") 'consult-buffer)
 (global-set-key (kbd "C-x C-b") 'consult-project-buffer)
@@ -37,13 +37,13 @@
 (global-set-key (kbd "C-x C-h") 'mark-whole-buffer)
 
 ;; =====================
-;;; File Shortcuts
+;;; File
 ;; =====================
 (global-set-key (kbd "C-x f") 'find-file)
 (global-set-key (kbd "C-x C-f") 'project-find-file)
 
 ;; =====================
-;;; Text Operations
+;;; Text
 ;; =====================
 (global-set-key (kbd "C-<backspace>") 'text/delete)
 (global-set-key (kbd "C-k") 'text/delete)
@@ -53,8 +53,7 @@
 (global-set-key (kbd "C-=") 'er/expand-region)
 (global-set-key (kbd "C--") 'er/contract-region)
 (global-set-key (kbd "<backtab>") 'text/fold)
-
-(global-set-key (kbd "C-q C-l") 'text/quoted-insert-l)
+(global-set-key (kbd "C-t") 'transpose-words)
 
 ;; =====================
 ;;; C-.: Embark
@@ -65,24 +64,6 @@
 ;;; C-\: Org Agenda Toggle
 ;; =====================
 (global-set-key (kbd "C-\\") #'my/org-agenda-toggle)
-
-;; =====================
-;;; C-s: Common Commands
-;; =====================
-(transient-define-prefix transient/c-s ()
-  [[:class transient-column "Search"
-           ("s" "Search" consult-line)
-           ("t" "Replace" replace-regexp)]
-   [:class transient-column
-           :if (lambda () (buffer-file-name))
-           "File"
-           ("C-d" "Delete" my/delete-current-file)]
-   [:class transient-column "Navigation"
-           ("o" "Navigation" text/navigation)
-           ("m" "Imenu" consult-imenu)
-           ("g" "Goto line" consult-goto-line)]])
-
-(global-set-key (kbd "C-s") 'transient/c-s)
 
 ;; =====================
 ;;; C-d: Project Commands

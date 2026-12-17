@@ -3,3 +3,4 @@
 .DS_Store
 /tree-sitter
 /.org-id-locations
+/.mc-lists.el

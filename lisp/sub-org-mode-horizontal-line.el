@@ -21,7 +21,6 @@
 
 (defun my/org-refresh-horizontal-lines ()
   "刷新 Org buffer 中的水平线 (适应窗口宽度变化)。"
-  (interactive)
   (save-excursion
     (my/org-remove-horizontal-lines)
     (my/org-add-horizontal-lines)

@@ -1,14 +1,9 @@
-;;; init-text-commands.el --- Text editing commands -*- lexical-binding: t -*-
+;;; init-text-kill-yank.el ---  -*- lexical-binding: t -*-
 ;;; Commentary:
-;; This file provides enhanced text editing operations:
-;;   - Delete thing at point (char, word, sexp, line)
-;;   - Kill / kill-save region
-;;   - Yank and yank-pop enhancements
-;;   - Expand-region support
 ;;; Code:
 
 ;; ----------------------
-;;; Delete operations
+;;; Delete
 ;; ----------------------
 (defun text/delete-thing-at-point (thing)
   "Delete THING at point, returns t if deleted."
@@ -39,14 +34,8 @@
       (text/delete-thing-at-point 'sexp)))))
 
 ;; ----------------------
-;;; Kill region
+;;; Kill
 ;; ----------------------
-;; 因为mark不可见, 导致kill-region时候会有奇怪现象
-;; 因此只对active-region进行kill, kill-save
-;; active target object:
-;; 1. word, sentence, sexp => my/expand-region, my/contract-region
-;; 2. line => C-a, 按住C-, C-e, 释放C-. 进行选中
-
 (defun text/kill ()
   "Kill the active region. Error if no active region."
   (interactive)
@@ -62,7 +51,7 @@
     (call-interactively 'kill-ring-save)))
 
 ;; ----------------------
-;;; Yank operations
+;;; Yank
 ;; ----------------------
 (defvar text/last-yank-point 0)
 (defvar text/yank-times 1)
@@ -83,11 +72,5 @@
         (call-interactively 'consult-yank-from-kill-ring))))
   (setq text/last-yank-point (point)))
 
-;; ----------------------
-;;; Expand region
-;; ----------------------
-(use-package expand-region
-  :commands (er/expand-region er/contract-region))
-
-(provide 'init-text-commands)
-;;; init-text-commands.el ends here
+(provide 'init-text-kill-yank)
+;;; init-text-kill-yank.el ends here

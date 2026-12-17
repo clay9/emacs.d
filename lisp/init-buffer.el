@@ -1,9 +1,5 @@
 ;;; init-buffer.el --- Control buffer display and naming -*- lexical-binding: t -*-
 ;;; Commentary:
-;; This file provides:
-;;   - Display rules for special buffers (Help, Messages, Org Agenda, Shell)
-;;   - Uniquify buffer names for files with identical names
-;;   - File & buffer management utilities
 ;;; Code:
 
 ;; ----------------------
@@ -16,22 +12,13 @@
                (inhibit-same-window . nil)
                (mode . help-mode)))
 
-;; (add-to-list 'display-buffer-alist
-;;              `("\\*e?shell\\*"
-;;                (display-buffer-in-side-window)
-;;                (window-height . 0.4)
-;;                (side . bottom)
-;;                (slot . -1)
-;;                (window-parameters . ((no-other-window . t)
-;;                                      (no-delete-other-windows . t)))))
-
 ;; ----------------------
 ;;; Uniquify buffer names
 ;; ----------------------
 ;; Make buffer names unique and more readable for files with identical names.
 (use-package uniquify
   :defer t
-  :ensure nil  ;; 防止 use-package 尝试从包管理器安装
+  :ensure nil
   :config
   (setq uniquify-buffer-name-style 'reverse
         uniquify-separator " • "

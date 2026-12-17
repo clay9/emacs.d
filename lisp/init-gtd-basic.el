@@ -23,7 +23,7 @@
           (directory-files (expand-file-name "gtd" gtd/dir) t "\\.org$"))))
 
 ;;----------------------------------------
-;;; TODO keywords and priority
+;;; TODO keywords && Priority
 ;;----------------------------------------
 (with-eval-after-load 'org
   (setq org-todo-keywords

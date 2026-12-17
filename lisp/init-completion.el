@@ -1,27 +1,35 @@
-;;; init-vertico-suite.el --- Minibuffer completion system -*- lexical-binding: t -*-
+;;; init-completion.el ---  -*- lexical-binding: t -*-
 ;;; Commentary:
-;; 基于 Vertico 的 minibuffer 补全生态：
-;; - vertico: minibuffer completion UI
-;; - orderless: 高级匹配风格
-;; - consult: 增强的命令和候选
-;; - marginalia: 显示候选补充信息
-;; - embark: 对候选执行操作
 ;;; Code:
 
 ;; ------------------------------------------------------------
-;;; Vertico: minibuffer completion UI
+;;; Minibuffer Completion UI
 ;; ------------------------------------------------------------
 (use-package vertico
   :hook (after-init . vertico-mode)
   :config
   (require 'vertico-multiform)
-  ;; 文件使用字母排序
   (setq vertico-multiform-categories
         '((file (vertico-sort-function . vertico-sort-alpha))))
   (vertico-multiform-mode 1))
 
 ;; ------------------------------------------------------------
-;;; Orderless: 高级匹配风格
+;;; Buffer Completion UI
+;; ------------------------------------------------------------
+(use-package corfu
+  :custom
+  (corfu-auto t)
+  :init
+  (global-corfu-mode))
+
+(use-package corfu-terminal
+  :ensure nil
+  :if (not (display-graphic-p))
+  :config
+  (corfu-terminal-mode +1))
+
+;; ------------------------------------------------------------
+;;; 匹配、过滤候选项
 ;; ------------------------------------------------------------
 (use-package orderless
   :custom
@@ -29,20 +37,17 @@
   (completion-category-overrides '((file (styles basic partial-completion)))))
 
 ;; ------------------------------------------------------------
-;;; Marginalia: minibuffer 注释信息
+;;; Annotation
 ;; ------------------------------------------------------------
 (use-package marginalia
   :hook (after-init . marginalia-mode))
 
 ;; ------------------------------------------------------------
-;;; Consult: minibuffer 命令与候选增强
+;;; Minibuffer Completing-read 增强
 ;; ------------------------------------------------------------
 (use-package consult
   :config
-  ;; 设置样式
   (setq xref-show-xrefs-function #'consult-xref)
-
-  ;; 设置consult buffer过滤规则
   (setq consult-buffer-filter
         '("\\` "                  ;; 空格开头的缓冲区
           "\\magit:*"
@@ -58,11 +63,10 @@
                    (lambda ()
                      (seq-remove
                       (lambda (pair)
-                        (let ((name (car pair))) ;; pair = (NAME . BUFFER)
-                          (or (string-match-p "\\` " name)
-                              (string-match-p "\\*Messages\\*" name)
-                              (string-match-p "\\*scratch\\*" name)
-                              (string-match-p "\\magit:*" name))))
+                        (let ((name (car pair)))
+                          (or (string-prefix-p " " name)
+                              (member name '("*Messages*" "*scratch*" "*Org Agenda*" "inbox.org" "task.org" "archive.org"))
+                              (string-prefix-p "magit:" name))))
                       (consult--buffer-query
                        :sort 'alpha  ;; change sort by alpha
                        :filter 'invert
@@ -70,7 +74,7 @@
                        :buffer-list t))))))
 
 ;; ------------------------------------------------------------
-;;; Embark: actions for minibuffer/buffer candidates
+;;; Embark: Actions for candidates
 ;; ------------------------------------------------------------
 (use-package embark
   :config
@@ -100,5 +104,5 @@
   :after (embark consult)
   :hook (embark-collect-mode . consult-preview-at-point-mode))
 
-(provide 'init-vertico-suite)
-;;; init-vertico-suite.el ends here
+(provide 'init-completion)
+;;; init-completion.el ends here

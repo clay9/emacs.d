@@ -3,9 +3,8 @@
 ;;; Code:
 
 ;; ------------------------------------------------------------
-;;; Google Style 缩进
+;;; Google C++ Style
 ;; ------------------------------------------------------------
-;; 详细的ts indent信息
 ;; (setq treesit--indent-verbose t)
 
 (use-package c-ts-mode
@@ -39,7 +38,7 @@
       `((cpp . ,google-rules)))))
 
 ;; ------------------------------------------------------------
-;;; transient 快捷键
+;;; keymap
 ;; ------------------------------------------------------------
 (with-eval-after-load 'c-ts-mode
   (transient-define-prefix transient/c++-ts-mode ()
@@ -49,7 +48,7 @@
   (define-key c++-ts-mode-map (kbd "C-j") 'transient/c++-ts-mode))
 
 ;; ------------------------------------------------------------
-;;; major-mode remap
+;;; Association
 ;; ------------------------------------------------------------
 (dolist (pair '((c-mode . c-ts-mode)
                 (c++-mode . c++-ts-mode)

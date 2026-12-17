@@ -1,4 +1,4 @@
-;;; sub-org-agenda-mode-keybindings.el --- Org Agenda Keybindings -*- lexical-binding: t -*-
+;;; sub-gtd-keybindings.el ---  -*- lexical-binding: t -*-
 ;;; Commentary:
 ;;; Code:
 
@@ -21,7 +21,10 @@
           ("p" . org-agenda-previous-item)
           ("n" . org-agenda-next-item)
           ;; log mode
-          ("l" . my/org-agenda-log-mode)
+          ("l" . (lambda() (interactive)
+                   (if org-agenda-show-log
+                       (org-agenda-log-mode)
+                     (org-agenda-log-mode '(16)))))
           ;; clock report
           ("r" . org-agenda-clockreport-mode)
           ;; archive
@@ -188,16 +191,6 @@
       res)))
 
 ;;----------------------------------------
-;;; toggle org agenda log mode
-;;----------------------------------------
-(defun my/org-agenda-log-mode()
-  "log mode only show log items"
-  (interactive)
-  (if org-agenda-show-log
-      (org-agenda-log-mode)
-    (org-agenda-log-mode '(16))))
-
-;;----------------------------------------
 ;;; toggle org agenda buffer
 ;;----------------------------------------
 (defun my/org-agenda-toggle ()
@@ -256,5 +249,5 @@
             nil))
       nil)))
 
-(provide 'sub-org-agenda-mode-keybindings)
-;;; sub-org-agenda-mode-keybindings.el ends here
+(provide 'sub-gtd-keybindings)
+;;; sub-gtd-keybindings.el ends here

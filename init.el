@@ -20,27 +20,27 @@
 
 (require 'init-package)
 
-;;; Emacs core setup
+;;; Core Setup
 (require 'init-themes)
 (require 'init-font)
+
 (require 'init-gui-frame)
-
 (require 'init-window)
-(require 'init-buffer)
 (require 'init-session)
-(require 'init-terminal-keys)
+(require 'init-buffer)
 
-;;; Text editor enhancements
+;;; Text Editor
 (require 'init-text-display)
-(require 'init-text-commands)
-(require 'init-text-quoted-insert)
+
+(require 'init-cursor)
+
+(require 'init-text-selection)
+(require 'init-text-search-replace)
+(require 'init-text-kill-yank)
 (require 'init-text-fold)
 (require 'init-text-snippet)
-(require 'init-text-grep)
-(require 'init-text-navigation)
 
-(require 'init-vertico-suite)
-(require 'init-corfu)
+(require 'init-completion)
 
 (require 'init-global-keybindings)
 
@@ -48,8 +48,6 @@
 (require 'init-flymake)
 (require 'init-eglot)
 (require 'init-compile)
-(require 'init-gdb)  ;; TODONOW 改用lap-mode
-;; (require 'init-ai-assistant)
 
 ;;; Project management
 (require 'init-git)
@@ -63,14 +61,11 @@
 (require 'init-yaml-ts-mode)
 (require 'init-toml-ts-mode)
 (require 'init-protobuf-mode)
-(require 'init-emacs-lisp-mode)
 (require 'init-help-mode)
 (require 'init-dired-mode)
 (require 'init-org-mode)
-(require 'init-org-agenda-mode)
 (require 'init-sqlite-mode)
 
-(require 'init-artist-mode)
 (require 'init-mermaid-mode)
 
 ;;; Tools
@@ -79,6 +74,7 @@
 (require 'init-devdocs)
 (require 'init-journal)
 (require 'init-input-method)
+(require 'init-gtd)
 
 ;;; Load custom variables if present
 (when (file-exists-p custom-file)

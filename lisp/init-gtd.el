@@ -1,26 +1,12 @@
-;;; init-org-agenda-mode.el --- Org-agenda -*- lexical-binding: t -*-
+;;; init-gtd.el ---  -*- lexical-binding: t -*-
 ;;; Commentary:
-;; Org-agenda configuration for GTD workflow
 ;;; Code:
 
 (require 'init-gtd-basic)    ;; GTD基础概念
-(require 'init-gtd-workflow) ;; GTD流程设置
-(require 'init-gtd-agenda)   ;; GTD可视化设置
+(require 'init-gtd-workflow) ;; GTD流程配置
+(require 'init-gtd-agenda)   ;; GTD可视化配置
 
-(require 'sub-org-agenda-mode-keybindings)
-
-;;----------------------------------------
-;;; Org columns
-;;----------------------------------------
-(with-eval-after-load 'org-colview
-  (setq org-columns-default-format "%24ITEM %7TODO %1PRIORITY %10TAGS %Effort{:} %10CLOCKSUM"))
-
-;;----------------------------------------
-;;; Save all Org buffers on exit
-;;----------------------------------------
-;; TODONOW not work
-(with-eval-after-load 'org
-  (add-hook 'kill-emacs-hook 'org-save-all-org-buffers))
+(require 'sub-gtd-keybindings)
 
 ;;----------------------------------------
 ;;; Auto show org-agenda day view
@@ -30,7 +16,6 @@
   :config
   (defun my/maybe-org-agenda-a ()
     "If org-agenda day view has items, show it; otherwise close and restore windows."
-    (interactive)
     (unless (buffer-live-p (get-buffer "*Org Agenda*"))
       (win/save-window-configuration)
       (org-agenda nil "a")
@@ -46,6 +31,5 @@
   ;; 每次 Emacs 空闲 20 分钟执行一次
   (run-with-idle-timer 1200 t #'my/maybe-org-agenda-a))
 
-
-(provide 'init-org-agenda-mode)
-;;; init-org-agenda-mode.el ends here
+(provide 'init-gtd)
+;;; init-gtd.el ends here

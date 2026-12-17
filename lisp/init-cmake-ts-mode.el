@@ -3,11 +3,10 @@
 ;;; Code:
 
 ;; ------------------------------------------------------------
-;;; 自动识别
+;;; Association
 ;; ------------------------------------------------------------
 (add-to-list 'auto-mode-alist
              '("\\(CMakeLists\\.txt\\|\\.cmake\\)\\'" . cmake-ts-mode))
-
 
 (provide 'init-cmake-ts-mode)
 ;;; init-cmake-ts-mode.el ends here

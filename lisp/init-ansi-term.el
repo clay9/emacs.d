@@ -10,12 +10,10 @@
    :map term-mode-map
         ("C-j" . term-char-mode))
   :config
-  ;; 退出时自动杀掉 buffer
+  ;; auto-destroy
   (defun ansi-term/handle-exit (&optional process-name msg)
     "Kill the current term buffer when the terminal process exits."
     (kill-buffer (current-buffer)))
-
-  ;; 在 term-handle-exit 之后调用自定义函数
   (advice-add 'term-handle-exit :after #'ansi-term/handle-exit))
 
 (provide 'init-ansi-term)

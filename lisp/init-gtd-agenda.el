@@ -68,6 +68,9 @@
       (unless (my/org-agenda-day-view-has-items)
         (org-agenda nil "n")))))
 
+(with-eval-after-load 'org-colview
+  (setq org-columns-default-format "%24ITEM %7TODO %1PRIORITY %10TAGS %Effort{:} %10CLOCKSUM"))
+
 ;;----------------------------------------
 ;;; Agenda buffers Template
 ;;----------------------------------------
@@ -228,7 +231,5 @@ Shows time duration since CAPTURE_TIME and top-level heading title."
 
     (format "%-6s%-9s%s" v1 v2 v3)))
 
-
 (provide 'init-gtd-agenda)
-
 ;;; init-gtd-agenda.el ends here

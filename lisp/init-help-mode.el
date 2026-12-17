@@ -3,7 +3,7 @@
 ;;; Code:
 
 ;; -----------------------------
-;;; 快捷键
+;;; keymap
 ;; -----------------------------
 (with-eval-after-load 'help-mode
   (define-key help-mode-map (kbd "<return>")

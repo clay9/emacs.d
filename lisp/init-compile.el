@@ -10,7 +10,6 @@
               ("TAB" . compilation-display-error)
               ("RET" . compile-goto-error))
   :config
-  ;; 每次执行 compile 都提示输入命令
   (setq compilation-read-command t))
 
 (provide 'init-compile)

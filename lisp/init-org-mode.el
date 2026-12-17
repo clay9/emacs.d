@@ -28,23 +28,11 @@
             (lambda ()
               (when (derived-mode-p 'org-mode)
                 (let ((issues (org-lint)))
-                  (message "Org lint: %d issues\n%s"
-                           (length issues)
-                           (mapconcat (lambda (issue) (format "%s" issue))
-                                      issues "\n"))))))
-
-  ;; TODO wcq 2025/11/11
-  ;; 1. 不推荐对buffer 使用indent
-  ;; 2. 这个会删除heading 下的"---". 本来"---"应该是水平线
-  ;; 每次保存Org文件前自动缩进heading
-  ;; (add-hook 'before-save-hook
-  ;;           (lambda ()
-  ;;             (when (eq major-mode 'org-mode)
-  ;;               (save-excursion
-  ;;                 (goto-char (point-min))
-  ;;                 (while (outline-next-heading)
-  ;;                   (org-indent-region (point) (org-end-of-subtree t)))))))
-
+                  (when issues
+                    (message "Org lint: %d issues\n%s"
+                             (length issues)
+                             (mapconcat (lambda (issue) (format "%s" issue))
+                                        issues "\n")))))))
   ;; '----'四个及以上- 会被表示为horizontal line
   (require 'sub-org-mode-horizontal-line)
 
@@ -78,8 +66,6 @@
   ;;; Babel: execution behavior
   ;;----------------------------------------
   (setq
-   ;; 不提示是否执行代码块
-   org-confirm-babel-evaluate nil
    ;; 执行代码块时, 不新建窗口
    org-src-window-setup 'current-window)
 
@@ -88,15 +74,8 @@
             (lambda()
               (org-display-inline-images t t)))
 
-  ;;----------------------------------------
-  ;;; Misc: persistence, ctags fix, performance
-  ;;----------------------------------------
   (with-eval-after-load 'org-persist
-    (setq org-persist-directory (expand-file-name "cache/org-persist/" my/config-dir)))
-
-  ;; fix org-ctags bug: https://emacs.stackexchange.com/questions/76351/how-to-follow-an-internal-link-in-recent-org-mode
-  (with-eval-after-load 'org-ctags
-    (setq org-open-link-functions nil)))
+    (setq org-persist-directory (expand-file-name "cache/org-persist/" my/config-dir))))
 
 (provide 'init-org-mode)
 ;;; init-org-mode.el ends here

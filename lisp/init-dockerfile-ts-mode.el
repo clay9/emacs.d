@@ -3,12 +3,11 @@
 ;;; Code:
 
 ;; ------------------------------------------------------------
-;;; 自动识别 Dockerfile 文件
+;;; Association
 ;; ------------------------------------------------------------
 (add-to-list 'auto-mode-alist
              '("\\(?:Dockerfile\\(?:\\..*\\)?\\|\\.[Dd]ockerfile\\)\\'"
                . dockerfile-ts-mode))
-
 
 (provide 'init-dockerfile-ts-mode)
 ;;; init-dockerfile-ts-mode.el ends here
