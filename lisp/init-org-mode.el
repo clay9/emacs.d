@@ -24,6 +24,15 @@
    org-pretty-entities t
    org-startup-folded 'fold)
 
+  (add-hook 'after-save-hook
+            (lambda ()
+              (when (derived-mode-p 'org-mode)
+                (let ((issues (org-lint)))
+                  (message "Org lint: %d issues\n%s"
+                           (length issues)
+                           (mapconcat (lambda (issue) (format "%s" issue))
+                                      issues "\n"))))))
+
   ;; TODO wcq 2025/11/11
   ;; 1. 不推荐对buffer 使用indent
   ;; 2. 这个会删除heading 下的"---". 本来"---"应该是水平线
