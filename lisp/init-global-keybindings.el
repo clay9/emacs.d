@@ -10,7 +10,7 @@
 (dolist (key '("M-<backspace>" "M-DEL"
                "s-p" "s-n" "s-x" "s-k"
                "C-j" "C-z"
-               "C-x C-x" "C-x C-h"))
+               "C-x C-x"))
   (global-unset-key (kbd key)))
 
 ;; =====================
@@ -26,21 +26,24 @@
 ;;; Buffer
 ;; =====================
 (global-set-key (kbd "C-x b") 'consult-buffer)
-(global-set-key (kbd "C-x C-b") 'consult-project-buffer)
 (global-set-key (kbd "C-x a") 'beginning-of-buffer)
 (global-set-key (kbd "C-x e") 'end-of-buffer)
-(global-set-key (kbd "C-x s") 'save-buffer)
 (global-set-key (kbd "M-k") 'kill-current-buffer)
 
 (global-set-key (kbd "C-h s") 'scratch-buffer)
-(global-set-key (kbd "C-x h") 'mark-whole-buffer)
 (global-set-key (kbd "C-x C-h") 'mark-whole-buffer)
 
 ;; =====================
 ;;; File
 ;; =====================
 (global-set-key (kbd "C-x f") 'find-file)
+
+;; =====================
+;;; Project
+;; =====================
+(global-set-key (kbd "C-x C-b") 'consult-project-buffer)
 (global-set-key (kbd "C-x C-f") 'project-find-file)
+(global-set-key (kbd "C-x p C-s") 'consult-ripgrep)
 
 ;; =====================
 ;;; Text
@@ -56,79 +59,26 @@
 (global-set-key (kbd "C-t") 'transpose-words)
 
 ;; =====================
-;;; C-.: Embark
+;;; Embark
 ;; =====================
 (global-set-key (kbd "C-.") 'embark-act)
 
 ;; =====================
-;;; C-\: Org Agenda Toggle
+;;; Org Agenda
 ;; =====================
-(global-set-key (kbd "C-\\") #'my/org-agenda-toggle)
+(global-set-key (kbd "C-c C-c") #'org-capture)
+(global-set-key (kbd "C-c C-l") #'org-store-link)
+(global-set-key (kbd "C-c C-j") #'org-journal-new-entry)
+(global-set-key (kbd "C-c C-SPC") #'org-agenda-clock-out)
+(global-set-key (kbd "C-\\") #'my/org-agenda-a)
 
 ;; =====================
-;;; C-d: Project Commands
+;;; API Document
 ;; =====================
-(transient-define-prefix transient/c-d ()
-  [[:class transient-column "Search"
-           ("s" "Search" consult-ripgrep)]
-   [:class transient-column "Buffer"
-           ("k" "Kill" project-kill-buffers)]
-   [:class transient-column "Compile"
-           ("c" "Compile" project-compile)]
-   [:class transient-column
-           :if (lambda () (bound-and-true-p flymake-mode))
-           "Flymake"
-           ;;("p" "previous" flymake-goto-prev-error :transient t)
-           ;;("n" "next" flymake-goto-next-error :transient t)
-           ("l" "Show line error"
-            (lambda ()
-              (interactive)
-              (consult--forbid-minibuffer)
-              (consult--read
-               (consult-flymake--candidates
-                (flymake-diagnostics (line-beginning-position) (line-end-position)))
-               :prompt "Flymake diagnostic: "
-               :category 'consult-flymake-error
-               :history t
-               :require-match t
-               :sort nil
-               :group (consult--type-group consult-flymake--narrow)
-               :narrow (consult--type-narrow consult-flymake--narrow)
-               :lookup #'consult--lookup-candidate
-               :state (consult--jump-state))))
-           ("b" "Show buff error" consult-flymake)
-           ("p" "Show project error" (lambda () (interactive) (consult-flymake t)))]
-   [:class transient-column "Magit"
-           ("m" "Status" magit-status)]])
-(global-set-key (kbd "C-d") 'transient/c-d)
-
-
-;; =====================
-;;; C-r: Tools
-;; =====================
-(transient-define-prefix transient/c-r ()
-  [[:class transient-column "Capture"
-           ("t" "capture" org-capture)
-           ("j" "journal" org-journal-new-entry)
-           ("w" "store link" org-store-link)]
-   [:class transient-column
-           :if (lambda () (marker-buffer org-clock-marker))
-           "Clock"
-           ("SPC" "clock out" org-agenda-clock-out)]
-   [:class transient-column "Window"
-           ("m" "save" win/save-window-configuration)
-           ("C-m" "restore" win/restore-window-configuration
-            :if win/window-configuration-stack)]
-   [:class transient-column "Snippet"
-           ("v" "visit" yas-visit-snippet-file)
-           ("i" "insert" yas-new-snippet)]
-   [:class transient-column "api document"
-           ("l" "lookup" (lambda ()
-                           (interactive)
-                           (devdocs-lookup nil (thing-at-point 'word t))))]])
-
-(global-set-key (kbd "C-r") 'transient/c-r)
-
+(defun devdocs/lookup ()
+  (interactive)
+  (devdocs-lookup nil (thing-at-point 'word t)))
+(global-set-key (kbd "C-h h") #'devdocs/lookup)
 
 (provide 'init-global-keybindings)
 ;;; init-global-keybindings.el ends here

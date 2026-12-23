@@ -2,19 +2,11 @@
 ;;; Commentary:
 ;; This file configures Emacs "window" — the panels within a frame that
 ;; display buffers. It provides:
-;;   - Window layout management (winner-mode)
 ;;   - Window switching enhancements (switch-window)
 ;;   - Split windows with other-buffer behavior
 ;;   - Toggle delete/restore other windows
 ;;   - Toggle window dedication
-;;   - Save/restore window configurations
 ;;; Code:
-
-;; ----------------------
-;;; Enable winner-mode
-;; ----------------------
-;; Winner mode allows undo/redo of window configurations with C-c <left> / C-c <right>
-(winner-mode 1)
 
 ;; ----------------------
 ;;; Switch window
@@ -72,32 +64,6 @@ Keys: i-j-k-l to select, b to reset."
     (message "Window %sdedicated to %s"
              (if dedicated "no longer " "")
              (buffer-name))))
-
-;; ----------------------
-;;; Save / restore window configurations
-;; ----------------------
-;; Stack-based saving and restoring of window layouts.
-;; Useful for temporary layouts or experiments with window splits.
-(defvar win/config-stack nil
-  "Stack of saved window configurations.")
-
-(defun win/save-window-configuration ()
-  "Push current window configuration onto the stack."
-  (interactive)
-  (push (current-window-configuration) win/config-stack))
-
-(defun win/restore-window-configuration ()
-  "Pop and restore the most recent window configuration.
-If the stack is empty, display a message."
-  (interactive)
-  (let ((cfg (pop win/config-stack)))
-    (if cfg
-        (set-window-configuration cfg)
-      (message "No saved window configuration."))))
-
-(defun win/window-configuration-stack ()
-  "Return the current stack of saved window configurations."
-  win/config-stack)
 
 (provide 'init-window)
 ;;; init-windows.el ends here

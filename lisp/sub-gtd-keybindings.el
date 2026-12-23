@@ -38,9 +38,7 @@
                         (org-cycle 1)))
           ([tab] . org-agenda/show-entry-text)
           ;; quit
-          ("q" . (lambda() (interactive)
-                   (org-agenda-quit)
-                   (win/restore-window-configuration)))))
+          ("q" . org-agenda-quit)))
 
 (with-eval-after-load 'org-colview
   (define-key org-columns-map (kbd "n") nil)
@@ -191,19 +189,6 @@
       res)))
 
 ;;----------------------------------------
-;;; toggle org agenda buffer
-;;----------------------------------------
-(defun my/org-agenda-toggle ()
-  "Toggle Org Agenda buffer."
-  (interactive)
-  (if (buffer-live-p (get-buffer "*Org Agenda*"))
-      (progn
-        (kill-buffer "*Org Agenda*")
-        (win/restore-window-configuration))
-    (win/save-window-configuration)
-    (my/org-agenda-a)))
-
-;;----------------------------------------
 ;;; 快速切换agenda buffer
 ;;----------------------------------------
 (defvar org-agenda/current-buffer-number 1)
@@ -211,6 +196,7 @@
   (setq org-agenda/current-buffer-number number))
 
 (defun my/org-agenda-a ()
+  (interactive)
   (let ((hook 'org-agenda/a-hook))
     (unwind-protect
         (progn

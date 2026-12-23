@@ -38,16 +38,6 @@
       `((cpp . ,google-rules)))))
 
 ;; ------------------------------------------------------------
-;;; keymap
-;; ------------------------------------------------------------
-(with-eval-after-load 'c-ts-mode
-  (transient-define-prefix transient/c++-ts-mode ()
-    [:class transient-column "navigation"
-            ("f" "go-forward" xref-go-forward)
-            ("b" "go-back" xref-go-back)])
-  (define-key c++-ts-mode-map (kbd "C-j") 'transient/c++-ts-mode))
-
-;; ------------------------------------------------------------
 ;;; Association
 ;; ------------------------------------------------------------
 (dolist (pair '((c-mode . c-ts-mode)
