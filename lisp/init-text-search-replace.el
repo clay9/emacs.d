@@ -6,7 +6,12 @@
 ;;; Search
 ;; =====================
 ;; command: 'consult-line', 'consult-ripgrep'
-
+(use-package consult
+  :ensure t
+  :bind (("C-s" . isearch-forward)
+         ("C-r" . isearch-backward)
+         :map isearch-mode-map
+         ("C-o" . consult-line)))
 
 ;; =====================
 ;;; Replace
