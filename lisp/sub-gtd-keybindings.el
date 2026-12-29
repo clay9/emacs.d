@@ -32,10 +32,6 @@
           ;; choose agenda view
           ("SPC" . org-agenda/forward-buffer)
           ;; entry show && entry enter
-          ([return] . (lambda() (interactive)
-                        (org-agenda-goto)
-                        (org-narrow-to-subtree)
-                        (org-cycle 1)))
           ([tab] . org-agenda/show-entry-text)
           ;; quit
           ("q" . org-agenda-quit)))
