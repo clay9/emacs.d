@@ -5,22 +5,23 @@
 ;;----------------------------------------
 ;;; GTD files
 ;;----------------------------------------
+(require 'seq)
 (use-package org-agenda
   :after org
   :ensure nil
   :config
-  (defvar gtd/dir "~/my/gtd/")
-  (defvar gtd/inbox   (expand-file-name "gtd_common/inbox.org"   gtd/dir))
-  (defvar gtd/task    (expand-file-name "gtd_common/task.org"    gtd/dir))
-  (defvar gtd/archive (expand-file-name "gtd_common/archive.org" gtd/dir))
+  (defvar gtd/dir "~/my/personal/gtd")
+  (defvar gtd/inbox   (expand-file-name "inbox.org"   gtd/dir))
+  (defvar gtd/task    (expand-file-name "task.org"    gtd/dir))
+  (defvar gtd/archive (expand-file-name "archive.org" gtd/dir))
 
-  (setq org-agenda-files
-        (when (file-directory-p gtd/dir)
-          (directory-files gtd/dir t "^gtd")))
+  (setq org-agenda-files (directory-files gtd/dir t "\\.org$"))
 
   (setq gtd/projects
-        (when (file-directory-p (expand-file-name "gtd" gtd/dir))
-          (directory-files (expand-file-name "gtd" gtd/dir) t "\\.org$"))))
+        (seq-remove
+         (lambda (file)
+           (member file (list gtd/inbox gtd/task gtd/archive)))
+         org-agenda-files)))
 
 ;;----------------------------------------
 ;;; TODO keywords && Priority

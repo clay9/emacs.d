@@ -18,7 +18,7 @@
   (rime-emacs-module-header-root "/Applications/Emacs.app/Contents/Resources/include")
 
   ;; Rime Configure Direcoty
-  (rime-user-data-dir "~/my/gtd/.rime")
+  (rime-user-data-dir "~/my/personal/.rime")
 
   ;; default method
   (default-input-method "rime")

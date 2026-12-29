@@ -37,8 +37,8 @@
  save-interprogram-paste-before-kill t)
 
 ;; File and package related paths
-(setq auth-sources  "~/my/gtd/.emacs_cfg/authinfo"
-      bookmark-default-file "~/my/gtd/.emacs_cfg/bookmark"
+(setq auth-sources  "~/my/personal/.emacs_cfg/authinfo"
+      bookmark-default-file "~/my/personal/.emacs_cfg/bookmark"
       auto-save-list-file-prefix (expand-file-name "cache/auto-save-list/saves-" my/config-dir)
       tramp-persistency-file-name (expand-file-name "cache/tramp" my/config-dir)
       tramp-verbose 1)

@@ -58,7 +58,7 @@
 (defun gtd/org-update-daily-clockreport-file ()
   (interactive)
   (let* ((filename (concat (format-time-string "%Y-%m-%d") ".jd"))
-         (report-file (expand-file-name filename "~/my/gtd/journal")))
+         (report-file (expand-file-name filename "~/my/personal/journal")))
     (when (file-exists-p report-file)
       (let ((buf (find-file-noselect report-file)))
         (with-current-buffer buf

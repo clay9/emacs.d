@@ -18,7 +18,7 @@
 
     ;; my
     ("clay9/emacs.d"             "~/.emacs.d"                     )
-    ("clay9/gtd"                 "~/my/gtd"                      t)
+    ("clay9/gtd"                 "~/my/personal"                 t)
     ("clay9/qykernel"            "~/qy/qykernel"                  )
 
     ;; qydocs

@@ -54,7 +54,7 @@
           "\\`\\*.*\\*"           ;; 隐藏 * 开头
           "\\.jd\\'"              ;; 隐藏.jd 日记文件
           "inbox.org" "task.org" "archive.org"  ;; 隐藏gtd buffers
-          "emacs.org" "qygame.org" ))
+          "qygame.org" ))
 
   ;; 隐藏Hidden buff中的部分buff
   (setq consult-source-hidden-buffer
